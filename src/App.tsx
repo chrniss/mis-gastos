@@ -103,20 +103,20 @@ export default function App() {
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Mis gastos</h1>
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-neutral-400">
             Todo se guarda en este navegador. Sin cuentas, sin servidores.
           </p>
         </div>
         <div className="flex gap-2 text-sm">
           <button
             onClick={exportJSON}
-            className="rounded-lg border border-neutral-200 bg-white px-3 py-2 transition hover:border-neutral-900"
+            className="rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 transition hover:border-neutral-500"
           >
             Exportar
           </button>
           <button
             onClick={() => fileInput.current?.click()}
-            className="rounded-lg border border-neutral-200 bg-white px-3 py-2 transition hover:border-neutral-900"
+            className="rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 transition hover:border-neutral-500"
           >
             Importar
           </button>
@@ -135,20 +135,22 @@ export default function App() {
       </header>
 
       {notice && (
-        <p className="mb-6 rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white">{notice}</p>
+        <p className="mb-6 rounded-lg bg-neutral-800 px-4 py-2 text-sm text-neutral-100">{notice}</p>
       )}
 
       <ExpenseForm onAdd={addExpense} />
 
-      <section className="mt-8 rounded-2xl border border-neutral-200 bg-white p-5">
+      <section className="mt-8 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-lg bg-neutral-100 p-1">
+          <div className="inline-flex rounded-lg bg-neutral-800 p-1">
             {PERIODS.map((p) => (
               <button
                 key={p.key}
                 onClick={() => setPeriod(p.key)}
                 className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${
-                  period === p.key ? 'bg-white shadow-sm' : 'text-neutral-500 hover:text-neutral-900'
+                  period === p.key
+                    ? 'bg-neutral-950 text-neutral-50 shadow-sm'
+                    : 'text-neutral-400 hover:text-neutral-100'
                 }`}
               >
                 {p.label}
@@ -159,7 +161,7 @@ export default function App() {
             <button
               aria-label="Período anterior"
               onClick={() => setReference((r) => shiftPeriod(period, r, -1))}
-              className="h-8 w-8 rounded-lg border border-neutral-200 transition hover:border-neutral-900"
+              className="h-8 w-8 rounded-lg border border-neutral-800 transition hover:border-neutral-500"
             >
               ‹
             </button>
@@ -169,13 +171,13 @@ export default function App() {
             <button
               aria-label="Período siguiente"
               onClick={() => setReference((r) => shiftPeriod(period, r, 1))}
-              className="h-8 w-8 rounded-lg border border-neutral-200 transition hover:border-neutral-900"
+              className="h-8 w-8 rounded-lg border border-neutral-800 transition hover:border-neutral-500"
             >
               ›
             </button>
             <button
               onClick={() => setReference(new Date())}
-              className="rounded-lg border border-neutral-200 px-3 py-1 transition hover:border-neutral-900"
+              className="rounded-lg border border-neutral-800 px-3 py-1 transition hover:border-neutral-500"
             >
               Hoy
             </button>
@@ -198,8 +200,8 @@ export default function App() {
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ background: CATEGORY_COLORS[category] ?? '#64748b' }}
                 />
-                <span className="w-28 shrink-0 text-neutral-600">{category}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-100">
+                <span className="w-28 shrink-0 text-neutral-400">{category}</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-800">
                   <div
                     className="h-full rounded-full"
                     style={{
@@ -216,15 +218,15 @@ export default function App() {
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-400">
           Movimientos
         </h2>
         {visible.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-neutral-200 py-12 text-center text-sm text-neutral-400">
+          <p className="rounded-2xl border border-dashed border-neutral-800 py-12 text-center text-sm text-neutral-500">
             No hay gastos en este período.
           </p>
         ) : (
-          <ul className="divide-y divide-neutral-200 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+          <ul className="divide-y divide-neutral-800 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900">
             {visible.map((e) => (
               <li key={e.id} className="group flex items-center gap-4 px-5 py-3">
                 <span
@@ -233,7 +235,7 @@ export default function App() {
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{e.note || e.category}</p>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-xs text-neutral-400">
                     {e.category} · {formatDay(e.date)}
                   </p>
                 </div>
@@ -241,7 +243,7 @@ export default function App() {
                 <button
                   onClick={() => removeExpense(e.id)}
                   aria-label={`Eliminar ${e.note || e.category}`}
-                  className="text-neutral-300 transition hover:text-red-600"
+                  className="text-neutral-600 transition hover:text-red-400"
                 >
                   ×
                 </button>
@@ -256,8 +258,8 @@ export default function App() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-neutral-50 px-4 py-3">
-      <p className="text-xs text-neutral-500">{label}</p>
+    <div className="rounded-xl bg-neutral-800/50 px-4 py-3">
+      <p className="text-xs text-neutral-400">{label}</p>
       <p className="mt-0.5 text-xl font-semibold tracking-tight">{value}</p>
     </div>
   )

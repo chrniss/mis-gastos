@@ -33,11 +33,11 @@ export function ExpenseForm({ onAdd }: Props) {
   }
 
   const field =
-    'w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none transition focus:border-neutral-900'
+    'w-full rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2 text-sm text-neutral-100 outline-none transition placeholder:text-neutral-600 focus:border-neutral-400'
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-neutral-200 bg-white p-5">
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+    <form onSubmit={submit} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+      <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-neutral-400">
         Nuevo gasto
       </h2>
       <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr_2fr_auto]">
@@ -90,13 +90,13 @@ export function ExpenseForm({ onAdd }: Props) {
         <div className="flex items-end">
           <button
             type="submit"
-            className="w-full rounded-lg bg-neutral-900 px-5 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 sm:w-auto"
+            className="w-full rounded-lg bg-neutral-100 px-5 py-2 text-sm font-medium text-neutral-900 transition hover:bg-white sm:w-auto"
           >
             Agregar
           </button>
         </div>
       </div>
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
     </form>
   )
 }

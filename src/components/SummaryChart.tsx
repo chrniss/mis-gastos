@@ -20,7 +20,7 @@ type Props = {
 export function SummaryChart({ data, colorByCategory, currency }: Props) {
   if (data.every((d) => d.value === 0)) {
     return (
-      <p className="py-10 text-center text-sm text-neutral-400">
+      <p className="py-10 text-center text-sm text-neutral-500">
         Sin datos para este período todavía.
       </p>
     )
@@ -36,7 +36,7 @@ export function SummaryChart({ data, colorByCategory, currency }: Props) {
               label: 'Gasto',
               data: data.map((d) => d.value),
               backgroundColor: data.map((d) =>
-                colorByCategory ? (CATEGORY_COLORS[d.label] ?? '#64748b') : '#171717',
+                colorByCategory ? (CATEGORY_COLORS[d.label] ?? '#64748b') : '#e5e5e5',
               ),
               borderRadius: 6,
               maxBarThickness: 48,
@@ -55,8 +55,12 @@ export function SummaryChart({ data, colorByCategory, currency }: Props) {
             },
           },
           scales: {
-            x: { grid: { display: false } },
-            y: { beginAtZero: true, ticks: { callback: (v) => `${currency}${v}` } },
+            x: { grid: { display: false }, ticks: { color: '#a3a3a3' } },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#262626' },
+              ticks: { color: '#a3a3a3', callback: (v) => `${currency}${v}` },
+            },
           },
         }}
       />
